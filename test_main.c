@@ -4,6 +4,10 @@
 #include <string.h>
 #include <time.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 static void flush_line(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
@@ -185,6 +189,11 @@ static int dispatch_mode(const char* mode) {
 }
 
 int main(int argc, char* argv[]) {
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+#endif
+
     if (init_data_directory() != 0) {
         printf("[错误] 无法初始化数据目录\n");
         return 1;
