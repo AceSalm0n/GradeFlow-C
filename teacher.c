@@ -1,4 +1,4 @@
-#include "teacher.h"
+#include "modules.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -1107,4 +1107,3 @@ void teacher_menu(int user_id) {
         }
     }
 }
-

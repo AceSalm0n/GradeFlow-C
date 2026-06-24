@@ -1,4 +1,4 @@
-#include "academic.h"
+#include "modules.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -821,8 +821,15 @@ int academic_set_teacher_time_window() {
     new_window.course_id = -teacher_id; // 负数表示教师专属窗口
     new_window.start_time = start_time;
     new_window.end_time = end_time;
-    snprintf(new_window.description, sizeof(new_window.description),
-             "[教师专属] %s", description);
+    {
+        const char* prefix = "[教师专属] ";
+        int available = (int)sizeof(new_window.description) - (int)strlen(prefix) - 1;
+        if (available < 0) {
+            available = 0;
+        }
+        snprintf(new_window.description, sizeof(new_window.description),
+                 "%s%.*s", prefix, available, description);
+    }
     new_window.is_deleted = false;
 
     if (append_time_window(&new_window) != 0) {
@@ -1102,4 +1109,3 @@ void academic_menu(int user_id) {
         }
     }
 }
-
