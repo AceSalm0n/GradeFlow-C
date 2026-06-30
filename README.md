@@ -81,6 +81,10 @@ build_gui.bat
 脚本会生成：
 
 - `test_main.exe`
+- `admin_app.exe`
+- `academic_app.exe`
+- `teacher_app.exe`
+- `student_app.exe`
 - `sms_gui.exe`
 
 ## 运行方式
@@ -105,6 +109,15 @@ test_main.exe academic
 test_main.exe teacher
 test_main.exe student
 test_main.exe file
+```
+
+### 单独角色入口
+
+```bash
+admin_app.exe
+academic_app.exe
+teacher_app.exe
+student_app.exe
 ```
 
 ### GUI 启动器

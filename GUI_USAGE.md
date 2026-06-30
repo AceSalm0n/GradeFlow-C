@@ -20,6 +20,10 @@ build_gui.bat
 编译完成后会生成：
 
 - `test_main.exe`
+- `admin_app.exe`
+- `academic_app.exe`
+- `teacher_app.exe`
+- `student_app.exe`
 - `sms_gui.exe`
 
 ## 启动
